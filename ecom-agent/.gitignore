@@ -1,9 +1,0 @@
-.env
-*.db
-*.db-wal
-*.db-shm
-media/
-backups/
-__pycache__/
-.pytest_cache/
-.venv/

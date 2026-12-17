@@ -1,8 +1,0 @@
-pyyaml
-pytest
-fastapi
-uvicorn
-httpx
-jinja2
-python-dotenv
-pillow
