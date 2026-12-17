@@ -5,7 +5,7 @@ description: Designs and builds the local Hebrew dashboard where Lior decides an
 
 # Dashboard design
 
-Full specification: `docs/DASHBOARD.md`. Working reference: `dashboard/prototype.html`. For reading its code use `dashboard/prototype.src.html`, the same page without the embedded fonts. Match it, then improve it.
+Full specification: `docs/DASHBOARD.md`. Working reference: `dashboard/prototype.html`. For reading and editing its code use `dashboard/prototype.src.html`, the same page without the embedded fonts; rebuild with `python dashboard/build_prototype.py`. Match it, then improve it.
 
 ## One idea
 **The screen reads like a sentence, and every number can be opened.** Simple on the surface, deep underneath. No wall of tiles.
