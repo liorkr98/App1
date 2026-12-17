@@ -14,7 +14,7 @@ Only things a person must do. Tick them here; the agent reads this file.
 - [ ] Meta: business account, one Facebook page and one Instagram professional account for the pets store.
 - [ ] TikTok: business account for the pets store.
 - [ ] Shopify: pets store only. Open the cleaning store when its turn comes, so you do not pay for an empty shop.
-- [ ] A domain and a name for the pets store. Ask the agent for ten names and check them in Italian.
+- [ ] A domain and a name for the pets store. Ask the agent to use the `store-naming` skill: three names with trademark, domain and handle checks. Have an Italian speaker read them aloud.
 - [ ] Supplier account with CJ Dropshipping; request API access.
 - [ ] Requests that take time: YouTube API audit, Pinterest Standard access, Google Trends API.
 - [ ] Meta Ad Library: confirm identity and location at facebook.com/ID. It takes a few days. Without it the ad thief works by hand only.

@@ -15,13 +15,13 @@ Read numbers from `measurement`, never from memory. Walk the chain and stop at t
 
 | Link | Question | If broken, call |
 |---|---|---|
-| Demand | Do people look for this problem here? | `trend-scout`, `seo` |
-| Position | Can a stranger say why us, in one sentence? | `brand-book` |
-| Reach | Do the right people, in the right country, see us? | `publisher`, `creator-scout` |
+| Demand | Do people look for this problem here? | `trend-scout`, `seo`, `google-shopping` |
+| Position | Can a stranger say why us, in one sentence? | `brand-book`, `store-naming` |
+| Reach | Do the right people, in the right country, see us? | `publisher`, `pinterest`, `creator-scout`, `customer-content` |
 | Hold | Do they stay? | `hook-lab`, `video-script` |
 | Click and capture | Do they act, or leave a way to reach them? | `offer-design`, `lead-gen` |
-| Page | Do visitors buy? | `funnel-doctor` |
-| Money | Does an order leave profit? | `offer-design`, `paid-ads` |
+| Page | Do visitors buy? | `funnel-doctor`, `copywriting`, `reviews-and-proof`, `persuasion` |
+| Money | Does an order leave profit? | `offer-design`, `pricing`, `paid-ads`, `supplier-scorecard` |
 | Return | Do buyers come back? | `retention`, `lifecycle-email` |
 
 More traffic into a broken page is the most common way to lose money. Fix from the bottom up when the store already has buyers, and from the top down when it has none.

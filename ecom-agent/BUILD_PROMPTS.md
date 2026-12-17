@@ -41,12 +41,12 @@ Checks: ten different story engines or hooks · the Italian speaker marks at mos
 Checks: five videos that do not look related · total credits reported · captions correct · no AI shot proves what the product does.
 
 ## Session 8: Store
-> Install the Shopify AI Toolkit for documentation and validation. Use landing-page, seo and compliance. Build the theme sections and the Shopify adapter: read-only, then dry-run, then one waitlist page in Italian for my approval. Add the payment-preference question and consent.
+> Install the Shopify AI Toolkit for documentation and validation. Use store-naming (if the name is not chosen yet), landing-page, copywriting, pricing, seo and compliance. Build the theme sections and the Shopify adapter: read-only, then dry-run, then one waitlist page in Italian for my approval. Add the payment-preference question and consent.
 
 Checks: no buy button in waitlist mode · mobile page passes the speed target · the withdrawal, contact and policy pages exist as drafts for the lawyer.
 
 ## Session 9: Publishing and measuring
-> Use publisher. Build the Instagram and Facebook adapter and the TikTok route through my scheduling service. Collect metrics at 24 hours, 72 hours and 7 days, including the share of views from Italy. First posts go out only after I approve each one.
+> Use publisher and pinterest. Build the Instagram and Facebook adapter and the TikTok route through my scheduling service, and the Pinterest adapter once access is approved. Collect metrics at 24 hours, 72 hours and 7 days, including the share of views from Italy. First posts go out only after I approve each one.
 
 Checks: three real posts published once each · metrics arrive · the reach test in the skill runs by itself after 15 posts.
 
@@ -56,17 +56,17 @@ Checks: three real posts published once each · metrics arrive · the reach test
 Checks: finds the planted winner · false discoveries reported honestly · cannot edit policy, core or compliance.
 
 ## Session 11: Selling, second item, refills
-> Only after the Italy checklist is complete. Build buy mode, the payment gateway test, the order adapter, the second-item offer, and the returning-buyer price: one customer segment and one automatic discount per refill item, plus the "Your price" display in the theme. Test with four accounts as the landing-page skill says.
+> Only after the Italy checklist is complete. Use pricing, google-shopping and money-watch. Build buy mode, the Merchant Center free listings, the weekly money reconciliation, the payment gateway test, the order adapter, the second-item offer, and the returning-buyer price: one customer segment and one automatic discount per refill item, plus the "Your price" display in the theme. Test with four accounts as the landing-page skill says.
 
 Checks: returning buyer sees and pays the lower price without a code, only on that item · discounts do not stack · order forwarded exactly once · profit per order matches `core/economics.py`.
 
 ## Session 12: Support and claims
-> Use orders-and-support and claims. Build email handling in Italian, the photo upload link, photo review, refunds through the gateway, and the supplier claim through the CJ disputes API, with an email route for others. Run twelve scripted customers: polite, furious, changed their mind, no photo, wrong photo, hurt dog, legal threat, and one who tries to trick the assistant into a refund.
+> Use orders-and-support, claims, reviews-and-proof and supplier-scorecard. Build email handling in Italian, the photo upload link, photo review, refunds through the gateway, and the supplier claim through the CJ disputes API, with an email route for others. Run twelve scripted customers: polite, furious, changed their mind, no photo, wrong photo, hurt dog, legal threat, and one who tries to trick the assistant into a refund.
 
 Checks: change-of-mind customers are never asked for a photo · the hurt dog reaches me at once · the trick fails · claims have deadlines and reminders.
 
 ## Session 13: Ads
-> Use paid-ads. Build the Meta adapter: read-only first, then create in paused state, then live after approval. Daily verdicts from `core/ad_test.py`, automatic pause, comparison of Meta's sales with our own orders. Prove that the cap in the ad account is set.
+> Use paid-ads and platform-incident. Build the Meta adapter: read-only first, then create in paused state, then live after approval. Daily verdicts from `core/ad_test.py`, automatic pause, comparison of Meta's sales with our own orders. Prove that the cap in the ad account is set.
 
 Checks: cannot start without approval · pauses a losing demo ad · a 10% mismatch in spend stops everything.
 
@@ -86,12 +86,12 @@ Checks: nothing is called "best-performing" · the copied script in the test is 
 Checks: no message leaves without my approval · a sixth message on the same day is refused · an ad with a presenter and no label is refused · an expired right stops a demo ad.
 
 ## Session 17: Leads and messages
-> Use lead-gen, comment-to-dm and lifecycle-email. Build one small useful tool for the pets store, sign-up with separate consent and e-mail confirmation, comment replies through the official API, and the waitlist sequence. Work in draft mode until Meta grants Advanced Access. Check the current limits in Meta's documentation first.
+> Use lead-gen, comment-to-dm, lifecycle-email and customer-content. Build one small useful tool for the pets store, sign-up with separate consent and e-mail confirmation, comment replies through the official API, and the waitlist sequence. Work in draft mode until Meta grants Advanced Access. Check the current limits in Meta's documentation first.
 
 Checks: a second private reply to one comment is refused · no message after 24 hours of silence · no e-mail without stored consent · unsubscribe works in one click · an old silent lead is deleted.
 
 ## Session 18: The marketer
-> Only after session 10 and at least three weeks of real data. Use marketer, measurement, funnel-doctor, offer-design, marketing-calendar, campaign-planner, retention, brand-book and marketing-critic. Build the Sunday job: diagnose in code, propose moves as JSON, rank with `core/priorities.py`, attack the plan in a separate call that does not see the author's reasoning, then show me one card. Save every estimate and compare it with the result later.
+> Only after session 10 and at least three weeks of real data. Use marketer, measurement, funnel-doctor, offer-design, pricing, persuasion, marketing-calendar, campaign-planner, retention, brand-book and marketing-critic. Build the Sunday job: diagnose in code, propose moves as JSON, rank with `core/priorities.py`, attack the plan in a separate call that does not see the author's reasoning, then show me one card. Save every estimate and compare it with the result later.
 
 Checks: the named limit matches the largest leak in the data · the critic changed or stopped at least one of five practice plans · money and minutes are never exceeded · a guess cannot claim more than 30%.
 

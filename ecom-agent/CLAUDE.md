@@ -25,7 +25,9 @@ Python 3.12, SQLite, FastAPI with server-rendered HTML and small vanilla JS, ffm
 - App: `python -m app` → http://localhost:8787 (after session 2)
 
 ## Who does what
-`marketer` leads marketing and calls the others. Photos: `product-photography`, `photo-qa`. Competitors: `ad-thief`, `ad-remix`. People: `influencer-ads`, `creator-scout`, `creator-deals`. Leads: `lead-gen`, `comment-to-dm`, `lifecycle-email`. Strategy: `brand-book`, `offer-design`, `campaign-planner`, `marketing-calendar`, `funnel-doctor`, `retention`, `measurement`. `marketing-critic` always runs in a separate call.
+`marketer` leads marketing and calls the others. Photos: `product-photography`, `photo-qa`. Competitors: `ad-thief`, `ad-remix`. People: `influencer-ads`, `creator-scout`, `creator-deals`. Leads: `lead-gen`, `comment-to-dm`, `lifecycle-email`. Strategy: `brand-book`, `store-naming`, `offer-design`, `pricing`, `campaign-planner`, `marketing-calendar`, `funnel-doctor`, `retention`, `measurement`, `persuasion`. Words: `copywriting`, then `localize`. Proof: `reviews-and-proof`, `customer-content`. Channels beyond short video: `pinterest`, `google-shopping`, `seo`. `marketing-critic` always runs in a separate call.
+
+Operations: `supplier-scorecard` (weekly), `money-watch` (Mondays), `platform-incident` (at the first warning).
 
 ## Layout
 `core/` tested rules · `app/` scheduler, gateway, dashboard · `adapters/` one file per outside service, each with a fake for tests · `creative/` decks · `config/` limits and markets · `playbook/` what we learned · `docs/` research and dashboard spec
