@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שתי חנויות</title>
+<style>
+/*FONTS*/
+:root{color-scheme:light;
+ --bg:#edf0ee;--paper:#fff;--ink:#14201b;--soft:#55635c;--line:#d3dad6;--hair:#e5eae7;
+ --mark:#ffe14d;--mark-ink:#14201b;--gain:#0b7350;--loss:#b23a26;--gain-bg:#d7ece3;--loss-bg:#f6dcd5;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--btn:#14201b;--btn-ink:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+ --bg:#101614;--paper:#191f1d;--ink:#eef3f0;--soft:#a3b0aa;--line:#34403b;--hair:#27302c;
+ --mark:#e9c93a;--mark-ink:#14201b;--gain:#57c79b;--loss:#f08a74;--gain-bg:#163a2d;--loss-bg:#472219;
+ --s1:#338ced;--s2:#e76624;--s3:#00a888;--btn:#eef3f0;--btn-ink:#14201b}}
+:root[data-theme=dark]{color-scheme:dark;
+ --bg:#101614;--paper:#191f1d;--ink:#eef3f0;--soft:#a3b0aa;--line:#34403b;--hair:#27302c;
+ --mark:#e9c93a;--mark-ink:#14201b;--gain:#57c79b;--loss:#f08a74;--gain-bg:#163a2d;--loss-bg:#472219;
+ --s1:#338ced;--s2:#e76624;--s3:#00a888;--btn:#eef3f0;--btn-ink:#14201b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Assistant,"Segoe UI",Arial,sans-serif}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--s1);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;padding-block:10px;flex-wrap:wrap}
+nav{display:flex;gap:22px}
+nav button{background:none;border:0;padding:8px 0;min-height:44px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.demo{font-size:14px;color:var(--soft);margin-inline-start:auto}
+#stop{border:2px solid var(--loss);background:none;color:var(--loss);font-weight:700;border-radius:6px;padding:6px 14px;min-height:44px}
+#stop[aria-pressed=true]{background:var(--loss);color:var(--paper)}
+.stopped{background:var(--loss-bg);padding:12px 16px;border-radius:6px;margin-top:20px}
+h1,h2,.say{font-family:"Frank Ruhl Libre","David Libre",David,serif;font-weight:500;text-wrap:balance}
+.say{font-size:clamp(27px,4.4vw,44px);line-height:1.32;margin:44px 0 10px;max-width:24em}
+.say button{font:inherit;background:none;border:0;padding:0;border-bottom:2px dotted currentColor}
+.gain{color:var(--gain)}.loss{color:var(--loss)}
+bdi.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{color:var(--soft);margin:0 0 40px;max-width:78ch}
+h2{font-size:27px;line-height:1.25;margin:48px 0 14px}
+h3{font-size:17px;margin:0 0 4px;font-weight:700}
+/* cards */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+.card>button{width:100%;text-align:start;background:none;border:0;padding:15px 18px;display:flex;gap:14px;align-items:baseline;min-height:54px}
+.card>button b{flex:1;font-weight:600;font-size:18px}
+.rec{font-weight:700;white-space:nowrap;padding:1px 10px;border-radius:4px}
+.rec.yes{background:var(--mark);color:var(--mark-ink)}
+.rec.no{border:1.5px solid var(--ink)}
+.rec.unsure{border:1.5px dashed var(--soft)}
+.body{padding:2px 18px 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:22px 40px}
+.body p{margin:0 0 12px;max-width:58ch}
+.lbl{display:block;font-weight:700}
+.paths{list-style:none;margin:0;padding:0}
+.paths label{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--hair);cursor:pointer}
+.paths li:first-child label{border-top:0}
+.paths input{margin-top:6px;accent-color:var(--ink);width:17px;height:17px;flex:none}
+.paths small{display:block;color:var(--soft);font-size:15px}
+.acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.acts button{border-radius:6px;padding:9px 20px;min-height:44px;font-weight:700;border:1.5px solid var(--btn);background:none}
+.acts .go{background:var(--btn);color:var(--btn-ink)}
+.acts span{color:var(--soft);font-size:15px}
+.moves label{display:grid;grid-template-columns:auto 1fr 250px;gap:4px 14px;padding:15px 18px;border-bottom:1px solid var(--hair);cursor:pointer}
+.moves input{margin-top:6px;accent-color:var(--ink);width:17px;height:17px}
+.moves b{font-size:18px;font-weight:600}.moves small{display:block;color:var(--soft);font-size:15px}
+.est{font-weight:700}.est small{font-weight:400}
+.crit{padding:14px 18px 0;display:grid;grid-template-columns:1.25fr 1fr;gap:0 40px}.crit p{margin:0 0 14px;max-width:58ch}
+.moves~.acts{margin:0 18px;padding-block:14px}
+.done b{color:var(--soft);font-weight:400!important}
+.log{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.log li{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.log time{color:var(--soft);min-width:48px}
+.log span{flex:1}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+/* data */
+.data{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;margin-top:34px}
+.qs{display:flex;flex-direction:column;align-items:stretch}
+.qs button{background:none;border:0;border-inline-start:3px solid var(--line);text-align:start;padding:10px 14px;min-height:44px;color:var(--soft)}
+.qs button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.tools{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.views button{background:none;border:0;padding:7px 16px;min-height:42px}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+select{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px}
+.find{font-family:"Frank Ruhl Libre",David,serif;font-weight:500;font-size:clamp(23px,3vw,31px);line-height:1.3;margin:0 0 6px;max-width:26em;text-wrap:balance}
+.how{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.plot{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px;position:relative}
+.plot svg{display:block;width:100%;height:auto;direction:ltr}
+.plot text{font:400 14px Assistant,Arial,sans-serif;fill:var(--soft)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.legend i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-inline-end:7px;vertical-align:middle}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:8px 12px;font-size:15px;line-height:1.45;white-space:nowrap;display:none;z-index:3}
+.rank{display:grid;grid-template-columns:minmax(110px,auto) 1fr auto;gap:13px 14px;align-items:center}
+.rw{display:contents}
+.rank .bar{height:16px;position:relative}
+.rank .bar i{position:absolute;inset-block:0;border-radius:3px}
+.rank .iv{position:absolute;top:7px;height:2px;background:var(--ink)}
+.rank .dot{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;margin-inline-start:-6px;border:2px solid var(--paper);box-sizing:content-box}
+.rank .mid{position:absolute;inset-block:-7px;width:1px;background:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--hair);white-space:nowrap}
+th{font-weight:700}
+.heat{border-collapse:separate;border-spacing:3px}
+.heat td,.heat th{border:0}
+.heat td{text-align:center;border-radius:4px;padding:14px 10px}
+.early{color:var(--soft)}
+.less{display:grid;gap:0}
+.less article{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 170px;gap:6px 28px}
+.less p{margin:0;max-width:62ch}
+.less .st{font-weight:700}
+dialog{border:0;padding:0;margin:0;inset-inline-start:0;inset-inline-end:auto;top:0;height:100dvh;max-height:none;width:min(460px,100vw);max-width:none;background:var(--paper);color:var(--ink);box-shadow:0 0 50px #0005}
+dialog::backdrop{background:#0006}
+.pane{padding:24px}
+.pane table td:last-child{text-align:end}
+.pane tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.x{background:none;border:1.5px solid var(--line);border-radius:6px;min-height:44px;padding:6px 16px}
+@media(max-width:760px){
+ body{font-size:16px}.wrap{padding-inline:16px}
+ header .wrap{gap:6px 18px}.demo{order:5;width:100%;margin:0}#stop{margin-inline-start:auto}
+ .say{margin-top:28px}.sub{margin-bottom:26px}
+ .body{grid-template-columns:minmax(0,1fr);gap:14px}
+ .moves label{grid-template-columns:auto minmax(0,1fr)}.est{grid-column:2}.crit{grid-template-columns:minmax(0,1fr)}
+ .card>button{flex-wrap:wrap;gap:6px 12px}.card>button b{flex:1 1 100%;order:2}
+ .data{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px}
+ .qs{display:none}.less article{grid-template-columns:1fr}
+ .log li{gap:10px;flex-wrap:wrap}.log span{flex:1 1 70%}
+ .plot{padding:12px}.rank{grid-template-columns:minmax(0,1fr);gap:16px}.rw{display:grid;grid-template-columns:1fr auto;gap:6px 10px}.rank .bar{grid-column:1/-1;order:3}
+}
+@media(min-width:761px){.qsel{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <nav aria-label="מסכים"><button data-tab="today">היום</button><button data-tab="data">נתונים</button><button data-tab="learn">מה למדנו</button></nav>
+ <span class="demo">נתוני הדגמה, לא תוצאות אמת</span>
+ <button id="stop" aria-pressed="false">עצור הכול</button>
+</div></header>
+<main class="wrap" id="app"></main>
+<dialog id="dlg" aria-label="מאיפה המספר"></dialog>
+<script>
+const RATE=3.63, $=s=>document.querySelector(s);
+const abs=(v,d=0)=>Math.abs(v).toLocaleString('he-IL',{maximumFractionDigits:d,minimumFractionDigits:d});
+const N=t=>`<bdi class="n">${t}</bdi>`;
+const ils=v=>N((v<0?'−':'')+abs(v)+' ₪'), eur=(v,d=0)=>N((v<0?'−':'')+abs(v,d)+' €'), sEur=v=>N((v<0?'−':'+')+abs(v)+' €');
+const pct=v=>N(Math.round(v*100)+'%');
+const sum=(a,k)=>a.reduce((t,r)=>t+(typeof k==='function'?k(r):r[k]),0);
+/* ---------- demo data: built once, every number on screen comes from it ---------- */
+let seed=41;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const ST={pets:{n:'חיות מחמד',c:'var(--s1)'},clean:{n:'ניקיון וארגון',c:'var(--s2)'}};
+const MK={IT:'איטליה',GR:'יוון'};
+const DAYS=30, days=[...Array(DAYS)].map((_,i)=>new Date(Date.UTC(2027,3,1+i)));
+const dfmt=d=>d.getUTCDate()+'.'+(d.getUTCMonth()+1);
+const LANES=[['pets','IT',28,18.5],['pets','GR',9,15],['clean','IT',13,27]];
+// day, store, money back from the supplier
+const BACK=[[4,'pets',14],[7,'clean',14],[11,'pets',0],[15,'clean',0],[19,'pets',14],[22,'pets',0],[26,'clean',0]];
+const rows=[];
+LANES.forEach(([s,m,ad,cpa])=>days.forEach((d,i)=>{
+ const spend=ad?ad*(.9+.2*R()):0, orders=ad?Math.max(0,Math.round(spend/(cpa*(.65+.7*R())))):0;
+ const second=[...Array(orders)].filter(()=>R()<.24).length, refills=i>12&&R()<(s==='pets'?.5:.18)?1:0;
+ const bk=BACK.filter(b=>b[0]===i&&b[1]===s&&m==='IT'),back=bk.length;
+ const gross=orders*49+second*34.3+refills*27.2, net=gross/1.22, goods=orders*14+second*9+refills*10, fees=gross*.07, refund=back*40.2;
+ const ads=spend*(m==='IT'?1.03:1), recovered=sum(bk,2);
+ rows.push({i,s,m,orders,second,refills,gross,net,goods,fees,refund,ads,recovered,p:net-goods-fees-refund-ads+recovered})}));
+const FIXED=330;
+const HOOKS=[['animal_decides','החיה מחליטה',17,24],['near_miss','כמעט קרה',13,21],['hidden_dirt','לכלוך נסתר',11,20],['sound_first','קודם הצליל',9,18],['prediction_bet','מה לדעתך יקרה',8,19],['confession','וידוי קטן',6,18],['cost_of_habit','כמה זה עולה לך',4,17],['silence','שקט',3,6]];
+const wil=(w,n)=>{const z=1.64,p=w/n,d=1+z*z/n,c=(p+z*z/2/n)/d,h=z*Math.sqrt(p*(1-p)/n+z*z/4/n/n)/d;return[c-h,c+h]};
+const FUN=[['ראו את הסרטון',184200],['נשארו אחרי 3 שניות',58900],['נכנסו לעמוד',5260],['הוסיפו לסל',402]];
+const REACH=[['אינסטגרם, חיות','pets',.71,46],['פינטרסט, ניקיון','clean',.64,28],['אינסטגרם, ניקיון','clean',.58,41],['טיקטוק, חיות','pets',.34,33],['טיקטוק, ניקיון','clean',.18,21]];
+const CLAIMS=[['הגיע פגום',3,42,28],['התחרט',2,0,0],['לא הגיע',1,14,14],['פריט לא נכון',1,14,0]];
+// longest-running competitor ads: idea, store, days, EU reach (null = unknown), variants, lesson
+const RIVALS=[['הכלב בורח מהמברשת','pets',94,610000,7,'כישלון קודם, מוצר אחר כך'],['ספה שחורה, סוודר לבן','pets',71,null,4,'ניגוד צבעים במקום הסבר'],['כמה אבק יש במסילה אחת','clean',58,240000,3,'מספר שאפשר לנחש'],['השכנה מגיעה בעוד חמש דקות','clean',33,390000,5,'לחץ של זמן אמיתי'],['לפני ואחרי, בלי מילים','clean',11,820000,9,'צעיר מדי, עדיין ניסוי שלהם']];
+// lead source: name, leads, ready to buy, bought, cost
+const LEADS=[['עוקבות של היוצרת',45,21,8,60],['תגובות לסרטונים',61,24,7,18],['רשימת המתנה',88,31,9,0],['מדריך מחיפוש',37,9,2,0],['הגרלה',160,6,0,40]];
+// the week's moves: text, reason, chance, low, high, cost, minutes
+const MOVES=[['לענות בסרטון על שלוש השאלות שחוזרות הכי הרבה בתגובות','כל סרטון מסתיים בקישור לתשובה המלאה בעמוד.',45,40,160,0,10],['יוצרת תוכן איטלקייה שנייה, עם הכלב שלה','העוקבות של הראשונה קנו יותר מכל מקור אחר.',35,60,500,60,20],['כלי קטן: כמה שיער מחכה לך החודש, לפי גזע','ניחוש. המהלך הזה כאן כדי ללמוד, לא כדי להרוויח.',30,0,120,10,15]];
+/* ---------- state ---------- */
+let S={plan:'',tab:'today',q:'money',v:'line',store:'all',open:0,stopped:false};
+const CARDS=[
+ {q:'לפתוח בדיקת מודעות למברשת הפרווה ביוון?',r:'yes',c:'כן, 72%',why:'שלושה סרטונים ברבע העליון של החשבון, ו־4.6% מהמבקרים הוסיפו לסל.',against:'רוב החנויות ביוון מציעות תשלום לשליח. אנחנו לא, וחלק מהקונים יעצרו בקופה.',flip:'אם בשאלת התשלום יותר משליש יענו "רק במזומן".',cost:'עד 42 €. נעצר לבד אם אין מכירה עד אז. אי אפשר לקבל את הכסף בחזרה.',exp:'בלי תשובה עד מחר ב־20:00: לא פותחים.',
+  o:[['לפתוח, עד 42 €','ההמלצה'],['גרסה קטנה: 20 €, מדידת הוספה לסל בלבד','זול יותר, אבל לא יוכיח מכירה'],['לא לעשות כלום','ממשיכים רק בתוכן חינמי'],['דרך אחרת: יוצרת תוכן יוונית שתצלם עם הכלב שלה','כ־60 €, ונשאר לנו חומר אמיתי']]},
+ {q:'להעלות את תקציב ערכת ניקוי המסילות באיטליה?',r:'no',c:'לא, 81%',why:'מכירה עולה לנו בממוצע יותר מנקודת האיזון, וזה לא השתפר כבר שבועיים.',against:'בסוף השבוע האחרון המכירות זינקו. ייתכן שהקהל הנכון רק עכשיו נמצא.',flip:'שבעה ימים רצופים מתחת לנקודת האיזון.',cost:'עוד 3 € ביום. אפשר לבטל בכל רגע.',exp:'בלי תשובה: התקציב נשאר כמו שהוא.',
+  o:[['לא להעלות','ההמלצה'],['להעלות ב־20%','הצעד הכי גדול שהכללים מאפשרים'],['לעצור את המודעות','חוסך מיד, מפסיקים ללמוד'],['דרך אחרת: למכור רק בזוגות','מודעה אחת משלמת על שני פריטים']]},
+ {q:'לאמץ כלל: בסרטוני חיות, החיה מופיעה לפני המוצר?',r:'unsure',c:'לא בטוח, 55%',why:'10 מתוך 14 סרטונים כאלה עברו את החציון, לעומת 6 מתוך 13 אחרים.',against:'כמעט כולם של אותו מוצר. אולי המוצר עובד, לא הכלל.',flip:'אותה תוצאה בעוד מוצר אחד.',cost:'0 €. אפשר לבטל בכל רגע.',exp:'בלי תשובה: נשאר השערה.',
+  o:[['להמשיך לבדוק שבועיים','ההמלצה'],['לאמץ עכשיו','מהיר יותר, סיכון לטעות'],['לוותר','מפנים מקום לבדיקה אחרת'],['דרך אחרת: לבדוק באותו סרטון, שתי פתיחות','התשובה הכי נקייה, עולה יום עבודה']]}];
+/* ---------- today ---------- */
+const byStore=(s,f=()=>1)=>rows.filter(r=>(s==='all'||r.s===s)&&f(r));
+function today(){
+ const month=(sum(rows,'p')-FIXED)*RATE, y=k=>sum(byStore(k,r=>r.i===DAYS-1),'p');
+ const a=y('pets'),b=y('clean'), w=v=>v>=0?'הרוויחה':'הפסידה', openN=CARDS.filter(c=>!c.done).length;
+ return `${S.stopped?'<p class="stopped"><b>הכול עצור.</b> לא מפרסמים, לא מוציאים ולא מעלים עמודים. החזרים, תשובות ללקוחות ותביעות מול ספקים ממשיכים.</p>':''}
+ <p class="say">${month>=0?'החודש נשארו':'החודש חסרים'} <button class="${month>=0?'gain':'loss'}" data-open="month">${ils(month<0?-month:month)}</button> אחרי כל ההוצאות. אתמול חנות החיות ${w(a)} <button class="${a>=0?'gain':'loss'}" data-open="pets">${eur(Math.abs(a))}</button> וחנות הניקיון ${w(b)} <button class="${b>=0?'gain':'loss'}" data-open="clean">${eur(Math.abs(b))}</button>.</p>
+ <p class="sub">לחיצה על מספר מראה איך הגענו אליו.</p>
+ <h2>${openN?(openN===1?'החלטה אחת מחכה לך':openN===2?'שתי החלטות מחכות לך':'שלוש החלטות מחכות לך'):'אין החלטות שמחכות לך'}</h2>
+ ${CARDS.map(card).join('')}
+ <h2>השבוע של המשווק</h2>
+ ${week()}
+ <h2>מה הסוכן עשה לבד היום</h2>
+ <ul class="log">
+ <li><time>${N('09:40')}</time><span>פתח תביעה מול הספק על מברשת שהגיעה שבורה, עם שתי תמונות מהלקוחה. היא כבר קיבלה החזר.</span></li>
+ <li><time>${N('08:15')}</time><span>פסל תסריט לניקיון: דומה מדי לסרטון משבוע שעבר.</span></li>
+ <li><time>${N('07:30')}</time><span>העלה סרטון לאינסטגרם של חנות החיות. <button class="link" data-undo>להסיר</button></span></li>
+ <li><time>${N('06:00')}</time><span>עצר מודעה אחת של הניקיון אחרי ${N('42 €')} בלי מכירה.</span></li></ul>`}
+function week(){
+ if(S.plan)return `<p class="sub" style="margin:0">${S.plan}</p>`;
+ return `<p class="how">מה עוצר אותנו: מתוך ${N(abs(FUN[1][1]))} איש שנשארו לצפות, רק ${N(abs(FUN[2][1]))} נכנסו לעמוד. לכן שלושת המהלכים מטפלים בזה.</p>
+ <div class="card"><div class="moves">${MOVES.map((m,i)=>`<label><input type="checkbox" checked data-move="${i}"><span><b>${m[0]}</b><small>${m[1]}</small></span><span class="est">${N(m[3]+'–'+m[4]+' €')} לחודש<small>סיכוי ${pct(m[2]/100)}, ${m[5]?'עולה '+N(m[5]+' €'):'בלי עלות'}, ${N(m[6])} דקות שלך</small></span></label>`).join('')}</div>
+ <div class="crit"><p><span class="lbl">מה המבקר אומר נגד</span>היוצרת הראשונה הצליחה עם ${N(8)} קונות בלבד. ייתכן שזה מזל, ואז המהלך היקר ביותר בתוכנית נשען עליו.</p><p><span class="lbl">מה נשאר בחוץ</span>הנחה לכולם: צפויה להפסיד. ערוץ יוטיוב: דורש שעה שלך, ואין אותה השבוע.</p></div>
+ <div class="acts"><button class="go" data-week>לאשר את מה שמסומן</button><button data-skip>לדחות הכול</button><span>בלי תשובה: ממשיכים רק בתוכן הרגיל.</span></div></div>`}
+function card(c,i){
+ const t={yes:'כדאי',no:'לא כדאי',unsure:'לא ברור'}[c.r];
+ if(c.done)return `<div class="card done"><button disabled><span class="rec unsure">נענה</span><b>${c.q}<br>${c.done}</b></button></div>`;
+ const o=S.open===i;
+ return `<div class="card"><button aria-expanded="${o}" data-card="${i}"><span class="rec ${c.r}">${t}</span><b>${c.q}</b></button>${o?`<div class="body"><div>
+ <p><span class="lbl">ההמלצה: ${c.c}</span>${c.why}</p><p><span class="lbl">מה נגד</span>${c.against}</p><p><span class="lbl">מה ישנה את דעתי</span>${c.flip}</p><p><span class="lbl">כמה זה עולה</span>${c.cost}</p></div>
+ <div><span class="lbl">הדרכים האפשריות</span><ul class="paths">${c.o.map((x,j)=>`<li><label><input type="radio" name="p${i}" value="${j}" ${j?'':'checked'}><span>${x[0]}<small>${x[1]}</small></span></label></li>`).join('')}</ul></div>
+ <div class="acts"><button class="go" data-ok="${i}">לאשר את הדרך שבחרתי</button><button data-nope="${i}">לדחות</button><span>${c.exp}</span></div></div>`:''}</div>`}
+/* ---------- panel ---------- */
+function panel(k){
+ const rs=k==='month'?rows:byStore(k,r=>r.i===DAYS-1), fx=k==='month'?FIXED:0;
+ const L=[['מכירות אחרי מע״מ',sum(rs,'net')],['עלות מוצרים ומשלוח',-sum(rs,'goods')],['עמלות סליקה ופלטפורמה',-sum(rs,'fees')],['החזרים ללקוחות',-sum(rs,'refund')],['פרסום, כולל תוספות',-sum(rs,'ads')],['כסף שחזר מספקים',sum(rs,'recovered')]];
+ if(fx)L.push(['הוצאות קבועות',-fx]);
+ const T=sum(L,x=>x[1]);
+ $('#dlg').innerHTML=`<div class="pane"><button class="x" data-close>סגירה</button><h2 style="margin-top:22px">${k==='month'?'הרווח החודש':'אתמול, '+ST[k].n}</h2>
+ <table>${L.map(x=>`<tr><td>${x[0]}</td><td>${eur(x[1])}</td></tr>`).join('')}<tr class="sum"><td>נשאר</td><td>${eur(T)}</td></tr>${k==='month'?`<tr><td>בשקלים, לפי ${N(RATE)}</td><td>${ils(T*RATE)}</td></tr>`:''}</table>
+ <p class="early">${N(sum(rs,'orders'))} הזמנות, מתוכן ${N(sum(rs,'second'))} עם פריט שני. ${N(sum(rs,'refills'))} מילויים במחיר ללקוח חוזר. לפני מס.</p>
+ <button class="link" data-goto="money">לראות את כל השורות</button></div>`;$('#dlg').showModal()}
+/* ---------- data questions ---------- */
+const stores=()=>S.store==='all'?Object.keys(ST):[S.store];
+const selling=()=>stores().filter(s=>S.store!=='all'||rows.some(r=>r.s===s&&r.orders));
+const cum=s=>{let t=0;return days.map((_,i)=>t+=sum(rows.filter(r=>r.s===s&&r.i===i),'p'))};
+const Q={
+ money:{t:'איפה הכסף?',views:['line','rank','map','table'],
+  find(){const x=selling().map(s=>[s,sum(byStore(s),'p')]).sort((a,b)=>b[1]-a[1]);return x.length>1?`${ST[x[0][0]].n} מחזיקה את העסק, ${ST[x.at(-1)[0]].n} ${x.at(-1)[1]<0?'עדיין לא מכסה את הפרסום שלה':'מוסיפה מעט'}`:`${ST[x[0][0]].n}: ${x[0][1]>=0?'רווח':'הפסד'} של ${eur(Math.abs(x[0][1]))} בחודש`},
+  how:'רווח אחרי מוצרים, עמלות, החזרים ופרסום. לפני הוצאות קבועות.',
+  line:()=>line(selling().map(s=>({s,y:cum(s)}))),
+  rank:()=>rank(LANES.filter(l=>selling().includes(l[0])).map(l=>({n:`${ST[l[0]].n}, ${MK[l[1]]}`,v:sum(rows.filter(r=>r.s===l[0]&&r.m===l[1]),'p')})).sort((a,b)=>b.v-a.v),sEur,1),
+  map:()=>heat(stores(),Object.keys(MK),(s,m)=>{const x=rows.filter(r=>r.s===s&&r.m===m);return sum(x,'orders')?sum(x,'p'):null},m=>MK[m]),
+  table:()=>table(['יום','חנות','מדינה','הזמנות','פרסום','רווח'],rows.filter(r=>stores().includes(r.s)).slice().sort((a,b)=>b.i-a.i).slice(0,40).map(r=>[N(dfmt(days[r.i])),ST[r.s].n,MK[r.m],N(r.orders),eur(r.ads),sEur(r.p)]))},
+ hold:{t:'מה מחזיק צופים?',views:['rank','table'],nof:1,
+  find:()=>'כשהחיה מחליטה, אנשים נשארים. כשמדברים על חיסכון, הם הולכים',
+  how:'כמה מהסרטונים עם כל פתיח עברו את החציון של החשבון. הקו הדק הוא טווח הטעות, והקו האנכי הוא מחצית.',
+  rank:()=>interval(HOOKS),table:()=>table(['פתיח','סרטונים','עברו את החציון','טווח סביר'],HOOKS.map(h=>[h[1],N(h[3]),h[3]<8?'מוקדם לדעת':pct(h[2]/h[3]),h[3]<8?'':N(wil(h[2],h[3]).map(x=>Math.round(x*100)).join('–')+'%')]))},
+ funnel:{t:'איפה אנשים נעלמים?',views:['rank','table'],nof:1,
+  find:()=>'מי שנשאר לצפות כמעט לא נכנס לעמוד. שם צריך לעבוד',
+  how:'כל שלב כחלק מהשלב שלפניו. המספר המלא נמצא ליד.',
+  rank:()=>{const f=[...FUN,['קנו',sum(rows,'orders')],['הוסיפו פריט שני',sum(rows,'second')]];return rank(f.slice(1).map((x,i)=>({n:x[0],v:x[1]/f[i][1],x:abs(x[1])})),pct)},
+  table:()=>table(['שלב','אנשים'],[...FUN,['קנו',sum(rows,'orders')],['הוסיפו פריט שני',sum(rows,'second')]].map(x=>[x[0],N(abs(x[1]))]))},
+ reach:{t:'לאן הסרטונים מגיעים?',views:['rank','table'],
+  find:()=>'אינסטגרם מגיע לאיטליה. טיקטוק מגיע בעיקר למקומות אחרים',
+  how:'חלק מהצפיות שהגיעו ממדינת היעד. מתחת ל־20% מפסיקים בערוץ הזה.',
+  rank:()=>rank(REACH.filter(r=>stores().includes(r[1])).map(r=>({n:r[0],v:r[2],x:r[3]+' סרטונים'})),pct),
+  table:()=>table(['ערוץ','סרטונים','צפיות ממדינת היעד'],REACH.filter(r=>stores().includes(r[1])).map(r=>[r[0],N(r[3]),pct(r[2])]))},
+ claims:{t:'מה חוזר ולמה?',views:['rank','table'],nof:1,
+  find:()=>`הספקים החזירו לנו ${eur(sum(CLAIMS,x=>x[3]))} מתוך ${eur(sum(CLAIMS,x=>x[2]))} שתבענו`,
+  how:'מספר הפניות לפי סיבה. על חרטה לא תובעים ספק ולא מבקשים תמונה.',
+  rank:()=>rank(CLAIMS.map(c=>({n:c[0],v:c[1]})),v=>N(v)),
+  table:()=>table(['סיבה','פניות','נתבע','חזר'],CLAIMS.map(c=>[c[0],N(c[1]),eur(c[2]),eur(c[3])]))},
+ repeat:{t:'מי חוזר לקנות?',views:['line','table'],
+  find:()=>{const x=sum(byStore(S.store),'refills');return `${N(x)} מילויים נקנו שוב, בלי שקל אחד של פרסום`},
+  how:'קניות חוזרות במחיר ללקוח חוזר, מצטבר. המחיר יורד לבד כשהלקוח מחובר.',
+  line:()=>line(stores().map(s=>{let t=0;return{s,y:days.map((_,i)=>t+=sum(rows.filter(r=>r.s===s&&r.i===i),'refills'))}}),v=>N(abs(v))),
+  table:()=>table(['חנות','מילויים','תרומה לרווח'],stores().map(s=>{const x=sum(byStore(s),'refills');return[ST[s].n,N(x),eur(x*(27.2/1.22-10-27.2*.07))]}))},
+ rivals:{t:'מה המתחרים מריצים?',views:['rank','table'],
+  l:()=>RIVALS.filter(r=>stores().includes(r[1])),
+  find(){const x=this.l()[0];return `המודעה שרצה הכי הרבה זמן: "${x[0]}". הלקח: ${x[5]}`},
+  how:'כמה ימים כל מודעה כבר רצה. רק המפרסם יודע אם היא מרוויחה, לכן זה סימן ולא הוכחה. אנחנו לוקחים את הלקח, לא את המודעה.',
+  rank(){return rank(this.l().map(r=>({n:r[0],v:r[2]})),v=>N(v)+' ימים')},
+  table(){return table(['רעיון','ימים','הגיעה באירופה','גרסאות','מה לומדים'],this.l().map(r=>[r[0],N(r[2]),r[3]?N(abs(r[3])):'לא ידוע',N(r[4]),r[5]]))}},
+ leads:{t:'מאיפה מגיעים הלידים?',views:['rank','table'],nof:1,
+  find:()=>'ההגרלה הביאה הכי הרבה נרשמים ואף קונה. היא הופסקה',
+  how:'כמה מהנרשמים מכל מקור קנו בסוף. ליד המספר: קונים מתוך נרשמים.',
+  rank:()=>rank(LEADS.map(l=>({n:l[0],v:l[3]/l[1],x:l[3]+'/'+l[1]})),pct),
+  table:()=>table(['מקור','נרשמו','מוכנים לקנות','קנו','עלות','עלות לליד מוכן'],LEADS.map(l=>[l[0],N(l[1]),N(l[2]),N(l[3]),eur(l[4]),eur(l[4]/l[2],1)]))},
+ costs:{t:'מה עולה לנו?',views:['rank','table'],nof:1,
+  find:()=>'רוב הכסף הולך למודעות ולספקים. כל השאר קטן',how:'כל ההוצאות החודש, ביורו.',
+  l:()=>[['מוצרים ומשלוח',sum(rows,'goods')],['פרסום',sum(rows,'ads')],['עמלות',sum(rows,'fees')],['הוצאות קבועות',FIXED],['החזרים',sum(rows,'refund')]].sort((a,b)=>b[1]-a[1]),
+  rank(){return rank(this.l().map(x=>({n:x[0],v:x[1]})),eur)},table(){return table(['הוצאה','סכום'],this.l().map(x=>[x[0],eur(x[1])]))}}
+};
+const VN={line:'קו',rank:'דירוג',map:'מפה',table:'טבלה'};
+function data(){const q=Q[S.q];if(!q.views.includes(S.v))S.v=q.views[0];if(q.nof)S.store='all';
+ return `<div class="data"><div class="qs" role="group" aria-label="שאלות">${Object.entries(Q).map(([k,x])=>`<button data-q="${k}" aria-pressed="${k===S.q}">${x.t}</button>`).join('')}</div>
+ <section><div class="tools"><select class="qsel" aria-label="שאלה" data-qsel>${Object.entries(Q).map(([k,x])=>`<option value="${k}" ${k===S.q?'selected':''}>${x.t}</option>`).join('')}</select>
+ <div class="views" role="group" aria-label="צורת תצוגה">${q.views.map(v=>`<button data-v="${v}" aria-pressed="${v===S.v}">${VN[v]}</button>`).join('')}</div>
+ ${q.nof?'':`<select aria-label="חנות" data-store><option value="all">כל החנויות</option>${Object.entries(ST).map(([k,x])=>`<option value="${k}" ${k===S.store?'selected':''}>${x.n}</option>`).join('')}</select>`}</div>
+ <h2 class="find">${q.find()}</h2><p class="how">${q.how}</p><div class="plot">${q[S.v]()}<div class="tip"></div></div></section></div>`}
+let LN=null;
+function line(ser,f=sEur){
+ if(!ser.length)return '<p class="early">עדיין אין מילויים בחנות הזו.</p>';
+ const small=innerWidth<761,W=small?360:740,H=small?250:320,l=52,r=small?14:104,t=14,b=30,all=ser.flatMap(x=>x.y).concat(0);
+ let lo=Math.min(...all),hi=Math.max(...all);const st=[1,2,5,10,20,50,100,200,500,1000,2000].find(x=>(hi-lo)/x<=5)||5000;lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
+ const X=i=>l+i*(W-l-r)/(DAYS-1),Y=v=>t+(hi-v)*(H-t-b)/(hi-lo);let g='';
+ for(let v=lo;v<=hi+.01;v+=st)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(${v===0?'--soft':'--hair'})"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end">${v<0?'−':''}${abs(v)}</text>`;
+ [0,10,20,29].forEach(i=>g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${dfmt(days[i])}</text>`);
+ const ends=ser.map(x=>({x,y:Y(x.y.at(-1))})).sort((a,b)=>a.y-b.y);ends.forEach((e,i)=>{if(i&&e.y-ends[i-1].y<18)e.y=ends[i-1].y+18});
+ ser.forEach(x=>g+=`<path d="M${x.y.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="${ST[x.s].c}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X(DAYS-1)}" cy="${Y(x.y.at(-1))}" r="4.5" fill="${ST[x.s].c}" stroke="var(--paper)" stroke-width="2"/>`);
+ if(!small)ends.forEach(e=>g+=`<text x="${W-r+12}" y="${e.y+5}" style="fill:var(--ink)">${ST[e.x.s].n}</text>`);
+ LN={ser,f,l,r,W,X};
+ return `${ser.length>1?`<div class="legend">${ser.map(x=>`<span><i style="background:${ST[x.s].c}"></i>${ST[x.s].n}</span>`).join('')}</div>`:''}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="גרף קו לאורך החודש" data-line>${g}<line class="cr" y1="${t}" y2="${H-b}" stroke="var(--ink)" stroke-dasharray="3 3" visibility="hidden"/></svg>`}
+function rank(a,f,money){const mx=Math.max(...a.map(x=>Math.abs(x.v)))||1,neg=a.some(x=>x.v<0),pos=a.some(x=>x.v>0),z=neg&&pos?35:0;
+ return `<div class="rank">${a.map(x=>{const w=Math.abs(x.v)/mx*(z?(x.v<0?35:65):100);return `<div class="rw"><span>${x.n}</span><span class="bar">${z?`<span class="mid" style="inset-inline-start:${z}%"></span>`:''}<i style="inset-inline-start:${x.v<0&&z?z-w:z}%;width:${Math.max(w,.6)}%;background:${money?(x.v<0?'var(--loss)':'var(--gain)'):'var(--ink)'}"></i></span><span>${f(x.v)}${x.x?` <span class="early">${N(x.x)}</span>`:''}</span></div>`}).join('')}</div>`}
+function interval(h){return `<div class="rank">${h.map(x=>{const few=x[3]<8,[a,b]=wil(x[2],x[3]),p=x[2]/x[3];return `<div class="rw"><span>${x[1]}</span><span class="bar"><span class="mid" style="inset-inline-start:50%"></span>${few?'':`<span class="iv" style="inset-inline-start:${a*100}%;width:${(b-a)*100}%"></span><span class="dot" style="inset-inline-start:${p*100}%;background:var(--ink)"></span>`}</span><span>${few?`<span class="early">מוקדם לדעת, ${N(x[3])} סרטונים</span>`:`${pct(p)} <span class="early">מתוך ${N(x[3])}</span>`}</span></div>`}).join('')}</div>`}
+function heat(rs,cs,f,cn){const v=rs.flatMap(r=>cs.map(c=>f(r,c))),mx=Math.max(...v.map(x=>Math.abs(x||0)))||1;
+ return `<div class="scroll"><table class="heat"><tr><th></th>${cs.map(c=>`<th style="text-align:center">${cn(c)}</th>`).join('')}</tr>${rs.map(r=>`<tr><th>${ST[r].n}</th>${cs.map(c=>{const x=f(r,c);if(x===null)return '<td class="early" style="background:var(--hair)">אין מכירות</td>';return `<td style="background:color-mix(in srgb,var(${x<0?'--loss-bg':'--gain-bg'}) ${30+Math.round(Math.abs(x)/mx*70)}%,var(--paper))">${sEur(x)}</td>`}).join('')}</tr>`).join('')}</table></div>`}
+const table=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+/* ---------- learned ---------- */
+const learn=()=>`<p class="say">שני כללים הוכחו, אחד נפל, ושלוש בדיקות רצות.</p><p class="sub">כלל נכנס לשימוש רק אחרי לפחות 8 סרטונים מכל צד, בשני מוצרים, ועם האישור שלך. אחרי 60 יום הוא נבדק מחדש.</p>
+ <div class="less">
+ <article><div><h3>צילום אמיתי של המוצר מביא יותר קליקים מסצנה שנוצרה במחשב</h3><p>חיות וניקיון, איטלקית, אינסטגרם. 26 סרטונים מול 19, בארבעה מוצרים.</p></div><span class="st">בשימוש</span></article>
+ <article><div><h3>תשובה לשאלה של לקוח אמיתי מחזיקה צופים יותר מהדגמה רגילה</h3><p>ניקיון, איטלקית. 11 סרטונים מול 16, בשלושה מוצרים.</p></div><span class="st">בשימוש</span></article>
+ <article><div><h3>סרטונים של פחות מ־9 שניות עדיפים</h3><p>נראה נכון בשבוע הראשון. בבדיקה חוזרת לא היה הבדל, והכלל בוטל.</p></div><span class="st">נפל</span></article>
+ <article><div><h3>החיה לפני המוצר</h3><p>מחכה להחלטה שלך במסך היום.</p></div><span class="st">נבדק</span></article>
+ <article><div><h3>זוג במחיר מופחת מול 20% הנחה על פריט אחד</h3><p>210 מבקרים בכל גרסה. זה עדיין מעט מדי בשביל תשובה.</p></div><span class="st">נבדק</span></article>
+ <article><div><h3>קול לוחש בסרטוני ארגון</h3><p>ארבעה סרטונים. מוקדם לדעת.</p></div><span class="st">נבדק</span></article></div>
+ <h2>כמה אפשר לסמוך על הסוכן</h2><p class="how">כשהוא אמר "בטוח ב־80%", הוא צדק ב־14 מתוך 19 מקרים, שהם כ־74%. הוא קצת בטוח בעצמו מדי, ולכן האחוזים שלו הורדו.</p><p class="how">המשווק נותן לכל מהלך טווח רווח מראש. ${N(7)} מתוך ${N(12)} מהלכים נחתו בתוך הטווח. מתחת למחצית, הוא חייב להרחיב את הטווחים.</p>`;
+/* ---------- events ---------- */
+function draw(){document.querySelectorAll('[data-tab]').forEach(b=>b.dataset.tab===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ $('#stop').setAttribute('aria-pressed',S.stopped);$('#stop').textContent=S.stopped?'להמשיך לעבוד':'עצור הכול';$('#app').innerHTML={today,data,learn}[S.tab]()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.id==='stop'){if(S.stopped||confirm('לעצור פרסום, הוצאות והעלאת עמודים? החזרים ותשובות ללקוחות ימשיכו.')){S.stopped=!S.stopped;draw()}}
+ else if(d.tab){S.tab=d.tab;scrollTo(0,0);draw()}
+ else if(d.card){S.open=S.open===+d.card?-1:+d.card;draw()}
+ else if(d.ok||d.nope){const i=+(d.ok??d.nope),c=CARDS[i];c.done=d.ok?'בחרת: '+c.o[+document.querySelector(`input[name=p${i}]:checked`).value][0]:'דחית. הכרטיס יחזור רק עם מידע חדש.';S.open=CARDS.findIndex(x=>!x.done);draw()}
+ else if('week' in d){const m=[...document.querySelectorAll('[data-move]:checked')].map(x=>MOVES[x.dataset.move]);S.plan=m.length?`אישרת: ${m.map(x=>x[0]).join(' · ')}. ביום ראשון תראה מה יצא מול ההערכה.`:'לא סימנת מהלכים. ממשיכים רק בתוכן הרגיל.';draw()}
+ else if('skip' in d){S.plan='דחית את התוכנית. ממשיכים רק בתוכן הרגיל.';draw()}
+ else if(d.open)panel(d.open)
+ else if('close' in d)$('#dlg').close()
+ else if(d.goto){$('#dlg').close();S.tab='data';S.q=d.goto;S.v='table';draw()}
+ else if(d.q){S.q=d.q;S.v=Q[d.q].views[0];draw()}
+ else if(d.v){S.v=d.v;draw()}
+ else if('undo' in d){t.outerHTML='הוסר.'}});
+document.addEventListener('change',e=>{if('store' in e.target.dataset){S.store=e.target.value;draw()}if('qsel' in e.target.dataset){S.q=e.target.value;S.v=Q[S.q].views[0];draw()}});
+document.addEventListener('pointermove',e=>{const s=e.target.closest?.('svg[data-line]'),tip=$('.tip');if(!s){if(tip)tip.style.display='none';const c=$('.cr');if(c)c.setAttribute('visibility','hidden');return}
+ const b=s.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*LN.W,i=Math.max(0,Math.min(DAYS-1,Math.round((x-LN.l)/((LN.W-LN.l-LN.r)/(DAYS-1))))),c=$('.cr');
+ c.setAttribute('x1',LN.X(i));c.setAttribute('x2',LN.X(i));c.setAttribute('visibility','visible');
+ tip.innerHTML=`<b>${N(dfmt(days[i]))}</b><br>${LN.ser.map(q=>`${ST[q.s].n}: ${LN.f(q.y[i])}`).join('<br>')}`;tip.style.display='block';
+ const pb=s.parentElement.getBoundingClientRect(),px=b.left-pb.left+LN.X(i)/LN.W*b.width;tip.style.left=(px>pb.width/2?px-tip.offsetWidth-12:px+12)+'px';tip.style.top='60px'});
+let w0=innerWidth;addEventListener('resize',()=>{if((innerWidth<761)!==(w0<761)){w0=innerWidth;draw()}});
+draw();
+</script>
+</body>
+</html>

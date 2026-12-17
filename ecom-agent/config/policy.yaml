@@ -1,0 +1,73 @@
+# Hard limits. Only Lior edits this file. The agent has no write access to it.
+# Money is in EUR unless a key says otherwise.
+
+caps:
+  ad_spend_per_day: 50            # also set the same cap inside the ad account itself
+  ad_spend_per_month: 600
+  budget_step_pct: 20             # largest single budget increase
+  active_paid_tests: 2            # across both stores; more would starve every test
+  generation_credits_per_day: 120 # Higgsfield credits; see PLAN.md section 8
+  posts_per_account_per_day: 2
+  pages_per_week: 5
+  decisions_per_day: 5            # cards shown to Lior; the rest wait or are dropped
+  private_reply_max_age_days: 7   # Instagram's own limit, one reply per comment
+  dm_window_hours: 24             # Instagram's own limit, counted from the person's last message
+  outreach_per_day: 5             # first messages to creators, each written for one person
+  emails_per_person_per_week: 2
+
+# mode: auto = run inside the caps; ask = decision card first
+actions:
+  publish_page_waitlist: {mode: ask}     # change to auto after 10 approvals in a row
+  publish_page_buy:      {mode: ask}
+  unpublish_page:        {mode: auto, allowed_when_stopped: true}
+  generate_media:        {mode: auto}
+  publish_post:          {mode: ask}     # change to auto after 10 approvals in a row, per store
+  delete_post:           {mode: ask, allowed_when_stopped: true}
+  create_ad:             {mode: ask}
+  raise_ad_budget:       {mode: ask}
+  pause_ad:              {mode: auto, allowed_when_stopped: true}
+  forward_order:         {mode: auto, auto_up_to: 60}   # supplier cost per order
+  refund:                {mode: auto, auto_up_to: 50, allowed_when_stopped: true}
+  reply_customer:        {mode: auto, allowed_when_stopped: true}
+  open_supplier_claim:   {mode: auto, auto_up_to: 60, allowed_when_stopped: true}
+  follow_supplier_claim: {mode: auto, allowed_when_stopped: true}
+  send_private_reply:    {mode: ask}                    # change to auto after 10 approvals in a row
+  send_dm:               {mode: ask}                    # same
+  send_outreach:         {mode: ask}                    # always: these people did not write to us first
+  send_marketing_email:  {mode: ask}                    # one approval per campaign, not per person
+  publish_photo:         {mode: ask}                    # change to auto after 10 approvals in a row
+  move_market_stage:     {mode: ask}
+  adopt_learning:        {mode: ask}                    # changes to playbook or skills
+
+# Every item must be true for a market before anything is sold there.
+sell_checklist:
+  - company_and_bookkeeping_confirmed
+  - payment_gateway_tested_with_local_card
+  - vat_route_confirmed_in_writing
+  - eu_responsible_person_named        # mark true for non-EU markets after checking local rules
+  - packaging_registration_confirmed   # same
+  - legal_pages_reviewed_by_lawyer
+  - withdrawal_function_tested         # EU online withdrawal button
+  - returns_address_confirmed
+  - sample_received_and_filmed
+  - category_documents_on_file         # e.g. feed registration of the treats maker
+  - native_speaker_approved_page
+
+# Starting thresholds. They are guesses until about 60 posts exist; then recalibrate.
+signals:
+  min_videos_per_product: 3
+  min_videos_in_top_quartile: 2
+  min_landing_sessions: 150
+  min_signup_rate_waitlist: 0.03
+  min_add_to_cart_rate: 0.04
+
+economics:
+  min_profit_per_order: 5
+  default_expected_cpa: 18
+  default_refund_rate: 0.05
+  # Second item in the same order. Starting values; the page test decides.
+  second_item_discount: 0.30
+  # Returning buyer, logged in, same refill item, applied automatically, no code.
+  returning_buyer_discount: 0.15
+  discounts_stack: false          # the buyer gets the better one, never both
+  min_contribution_of_discounted_item: 8

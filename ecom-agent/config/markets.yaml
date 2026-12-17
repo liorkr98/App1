@@ -1,0 +1,23 @@
+# Ten markets are scanned from day one. Publishing and selling are unlocked one by one.
+# cpm_usd: from Lior's December 2026 plan (midpoint where the plan gave a range). Estimates.
+# ad_location_fee: Meta's fee on top of spend, in force since 1 July 2026.
+# vat_rate: standard rates from the same plan.
+
+markets:
+  IT: {language: it, currency: EUR, vat_rate: 0.22, cpm_usd: 6.25, ad_location_fee: 0.03, stage: test,
+       note: "First. Euro, mostly cards and wallets, cash on delivery only about 4%. Italian content stays in Italy."}
+  GR: {language: el, currency: EUR, vat_rate: 0.24, cpm_usd: 4.9,  ad_location_fee: 0.00, stage: scan,
+       note: "Second. Cheapest clicks, but most local stores offer cash on delivery. Ask buyers before selling."}
+  ES: {language: es, currency: EUR, vat_rate: 0.21, cpm_usd: 6.75, ad_location_fee: 0.03, stage: scan,
+       note: "Third. Much of the organic reach will land in Latin America, where nobody can buy."}
+  AT: {language: de, currency: EUR, vat_rate: 0.20, cpm_usd: 8.6,  ad_location_fee: 0.05, stage: scan,
+       note: "Was first in the old plan. At median ad performance it loses money on a 49 EUR product."}
+  HU: {language: hu, currency: HUF, vat_rate: 0.27, cpm_usd: 5.2,  ad_location_fee: 0.00, stage: scan,
+       note: "External gateways charge in store currency, so buyers would pay EUR, not HUF."}
+  NL: {language: nl, currency: EUR, vat_rate: 0.21, cpm_usd: 8.25, ad_location_fee: 0.00, stage: scan}
+  DK: {language: da, currency: DKK, vat_rate: 0.25, cpm_usd: 8.7,  ad_location_fee: 0.00, stage: scan}
+  PL: {language: pl, currency: PLN, vat_rate: 0.23, cpm_usd: 4.5,  ad_location_fee: 0.00, stage: scan}
+  IL: {language: he, currency: ILS, vat_rate: 0.18, cpm_usd: 7.5,  ad_location_fee: 0.00, stage: scan,
+       note: "Lior can judge copy himself. The Meta ad library API does not return commercial ads here."}
+  "NO": {language: nb, currency: NOK, vat_rate: 0.25, cpm_usd: 7.3,  ad_location_fee: 0.00, stage: scan,
+       note: "Outside the EU: separate tax registration. Scan only."}

@@ -1,0 +1,158 @@
+# Hook mechanisms: WHY a viewer stays, not sentences to copy.
+# open:   what is on screen and said in the first three seconds
+# gap:    the question that stays open in the viewer's head
+# payoff: what must be shown before the end. No payoff shown = the video is rejected.
+# trap:   how this mechanism usually turns generic or dishonest
+# Examples show the level of concreteness wanted. Never reuse their wording.
+
+hooks:
+  - id: unfinished_action
+    open: "Start in the middle of a movement and cut just before it completes."
+    gap: "What happens when it lands?"
+    payoff: "The same movement, completed in one uncut shot."
+    example: "pets: a full food bowl tips toward a white rug. Cut."
+    trap: "Cutting to a product shot instead of returning to the movement."
+  - id: wrong_tool
+    open: "Someone uses an object for a job it was clearly not made for."
+    gap: "That cannot work. Does it?"
+    payoff: "The result, close up, including where it struggles."
+    example: "cleaning: a paint brush goes into a window track."
+    trap: "Random weirdness with no link to the product's job."
+  - id: visible_countdown
+    open: "A real process with an end the viewer can see coming: filling, melting, sliding."
+    gap: "Will it make it in time?"
+    payoff: "The moment it ends, in real time."
+    example: "cleaning: bath water creeps toward the rim over a blocked drain."
+    trap: "A timer graphic pasted on footage where nothing is at stake."
+  - id: prediction_bet
+    open: "Two options on screen; the viewer is asked to pick before the reveal."
+    gap: "Was I right?"
+    payoff: "Both outcomes shown under the same conditions."
+    example: "pets: two bowls, one greedy labrador. Left or right finishes last?"
+    trap: "An obvious answer. If everyone guesses right, nobody stays."
+  - id: hidden_dirt
+    open: "Show a surface that looks fine, then touch one spot."
+    gap: "How bad is the rest?"
+    payoff: "The full reveal, same light, same frame."
+    example: "cleaning: one swipe of a white cloth along a 'clean' fridge seal."
+    trap: "Staged dirt. Use real dirt and say how long it built up."
+  - id: confession
+    open: "A small, specific, slightly embarrassing admission."
+    gap: "Why, and what did they do about it?"
+    payoff: "What changed, with the before still visible."
+    example: "cleaning: 'I bought the same storage box four times.' A cupboard of empty boxes."
+    trap: "A fake person. Use the brand's own voice or a real person who agreed."
+  - id: expert_flinch
+    open: "Someone who knows reacts before the viewer understands what is wrong."
+    gap: "What did they see?"
+    payoff: "Freeze, point, explain in one sentence, then fix."
+    example: "pets: a groomer's hand stops a brush in mid-air."
+    trap: "Claiming a credential nobody on screen has."
+  - id: one_word_missing
+    open: "A sentence stops before its key noun while the hands keep going."
+    gap: "Before what? With what?"
+    payoff: "The missing word is the object, shown not said."
+    example: "'Every flat built before 1990 has one of these behind the'"
+    trap: "Withholding something trivial."
+  - id: scale_break
+    open: "An extreme close-up that cannot be identified."
+    gap: "What am I looking at?"
+    payoff: "Pull back in one move by second 6."
+    example: "cleaning: a grey forest that turns out to be one hairbrush."
+    trap: "Holding the mystery too long; confusion is not curiosity."
+  - id: animal_decides
+    open: "The animal is given a choice and takes its time."
+    gap: "Which one will it pick?"
+    payoff: "The choice, whatever it is, even when it is the wrong one."
+    example: "pets: the cat looks at the 60 euro bed, then at the box."
+    trap: "Editing the outcome. An honest loss gets more trust than a win."
+  - id: rule_of_the_house
+    open: "State an odd household rule as if it were normal."
+    gap: "Why would anyone need that rule?"
+    payoff: "The incident that created it."
+    example: "cleaning: 'Nobody opens that cupboard standing up.'"
+    trap: "A rule that has no visual consequence."
+  - id: cost_of_habit
+    open: "Put a number on something people do daily, with the sum on screen."
+    gap: "That cannot be right. How is it calculated?"
+    payoff: "The arithmetic, then the alternative."
+    example: "cleaning: 'Seven minutes a day. That is 42 hours a year looking for a matching lid.'"
+    trap: "A made-up number. Show the sum or drop it."
+  - id: failed_first
+    open: "Open on the attempt that did not work."
+    gap: "What was different the second time?"
+    payoff: "The single change, isolated."
+    example: "pets: lint roller, rubber glove, tape. All in the bin."
+    trap: "Straw-man failures nobody would really try."
+  - id: silence
+    open: "No voice, no music, one natural sound, an odd still frame."
+    gap: "Why is this so quiet?"
+    payoff: "The sound changes when the problem is solved."
+    example: "cleaning: a drip. Only a drip. For two seconds."
+    trap: "Dead air with nothing visually tense."
+  - id: object_speaks
+    open: "The neglected object has a point of view, through captions."
+    gap: "What will it complain about next?"
+    payoff: "It gets what it asked for."
+    example: "cleaning: the gap behind the washing machine, filing a complaint."
+    trap: "Cute for its own sake; the complaint must be the real problem."
+  - id: two_people_disagree
+    open: "Start on the second line of an argument."
+    gap: "Who is right?"
+    payoff: "A test settles it on camera."
+    example: "pets: 'He does not sleep on the bed.' 'He sleeps on the bed.'"
+    trap: "Scripted banter that sounds like an advert."
+  - id: reverse_order
+    open: "Show the finished state first, then the unbelievable starting point."
+    gap: "How did it get from there to here?"
+    payoff: "The turning point in the middle, not the end."
+    example: "cleaning: tidy drawer. 'Eleven minutes earlier.' Chaos."
+    trap: "Standard before/after. The middle step must surprise."
+  - id: forbidden_look
+    open: "The camera is somewhere cameras do not go."
+    gap: "What is in there?"
+    payoff: "Exit into the normal room so the place is understood."
+    example: "cleaning: travelling through a sofa gap."
+    trap: "Using AI footage of dirt and presenting it as a real home."
+  - id: quiet_warning
+    open: "A calm, precise 'not like that' over a common gesture."
+    gap: "What is wrong with how I do it?"
+    payoff: "The reason in one sentence, the better way in one shot."
+    example: "pets: 'Not by the handle.' A hand lifts a small dog's harness."
+    trap: "Fear. No health or safety scare without a source."
+  - id: countable_mess
+    open: "Promise an exact count of something odd."
+    gap: "That many? Show me."
+    payoff: "Every single one, laid out."
+    example: "pets: 'There were nineteen.' The sofa is lifted."
+    trap: "Counting something nobody cares about."
+  - id: time_jump
+    open: "'Day 1' on an object that will obviously change."
+    gap: "What does day 30 look like?"
+    payoff: "Same frame, day 30, including wear."
+    example: "pets: a chew toy on day 1 next to the previous one on day 4."
+    trap: "Faking the passage of time."
+  - id: stranger_question
+    open: "A real comment or question fills the screen."
+    gap: "How will they answer that?"
+    payoff: "A direct answer, shown, even if it is 'no'."
+    example: "cleaning: 'Does it work on 15-year-old limescale?'"
+    trap: "Inventing the comment. Use real ones only."
+  - id: sound_first
+    open: "A satisfying or awful sound before the picture explains it."
+    gap: "What makes that sound?"
+    payoff: "The source, then the sound again on purpose."
+    example: "cleaning: a long zip-like scrape over black."
+    trap: "Stock sound effects that do not belong to the object."
+  - id: polite_absurdity
+    open: "Treat a tiny domestic problem with total seriousness."
+    gap: "How far will this go?"
+    payoff: "It goes one step further than expected, then solves the problem."
+    example: "pets: a formal apology, read aloud, to the vacuum cleaner."
+    trap: "A sketch where the product could be swapped for any other."
+  - id: near_miss
+    open: "Something almost goes wrong, for real, on the first try."
+    gap: "Does it hold next time?"
+    payoff: "The repeat attempt, uncut."
+    example: "cleaning: an overfull shelf leans, one box hangs on."
+    trap: "Danger to people or animals. Never."

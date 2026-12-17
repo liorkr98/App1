@@ -1,0 +1,34 @@
+# Two stores, two subjects. Kitchen was considered and dropped: too crowded. The scout only looks inside these subjects.
+# benchmark: median across brands using Triple Whale, 1 Dec 2025 to 30 Nov 2026.
+# They are established brands, so a new store should expect to do worse.
+
+stores:
+  pets:
+    launch_order: 1
+    subject: "Everyday problems of dog and cat owners at home and on walks"
+    benchmark: {ctr: 0.0245, cvr: 0.0160, cpm_usd: 17.24, aov_usd: 61.57}
+    expected_refund_rate: 0.03
+    look_for: [hair and mess, feeding speed and spills, walking and car travel, boredom and chewing, grooming at home, litter area]
+    refills: [waste bags, lint sheets, litter liners, brush and roller heads, fountain filters, treats]
+    treats_rule: "Only made in the EU, shipped from the EU, by a registered feed business. Registration on file. Never from outside the EU."
+    never: [complete pet food, supplements, medicine or health claims, clothing or anything sized, collars that shock or choke, electrical items, cat flaps, aquarium lighting]
+    viewer_feeling: "I know that look on my dog's face"
+  cleaning:
+    launch_order: 2
+    subject: "Small spaces, stubborn dirt and things that have no place"
+    benchmark: {ctr: 0.0248, cvr: 0.0122, cpm_usd: 15.20, aov_usd: 116.16}
+    expected_refund_rate: 0.05
+    look_for: [unreachable gaps, drains and limescale tools, wardrobe and drawer order, laundry, under-sink and bathroom storage, moving into a small flat]
+    refills: [cloths, sponge and brush heads, drain strips without chemicals, lint sheets, storage labels, vacuum bags]
+    never: [chemicals, detergents or sprays, electrical items, large furniture, glass, wall mounts that carry heavy loads]
+    viewer_feeling: "I did not know it was that dirty"
+
+# A product belongs to one store only. If two fit, use the one whose viewer_feeling matches the hook.
+
+# Returning-buyer price: a logged-in customer who already bought a refill item sees a lower
+# price on that same item. No code. See the landing-page skill for the Shopify set-up.
+
+lanes:            # store x market. One lane = one brand account per platform.
+  wave_1: [pets-IT, cleaning-IT]
+  wave_2: [pets-GR, cleaning-GR]
+  wave_3: [pets-ES, cleaning-ES]
